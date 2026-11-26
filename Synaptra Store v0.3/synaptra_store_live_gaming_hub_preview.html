@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Synaptra Store</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Chakra+Petch:wght@600;700&family=Roboto:wght@300;400;700;900&display=swap" rel="stylesheet" />
+</head>
+
+<body>
+  <!-- HEADER -->
+  <div class="header">
+    <a href="synaptra_store_live_gaming_hub_preview.html" class="brand-link">
+      <img class="logo" src="Gemini_Generated_Image_1odat51odat51oda.jpeg" alt="Synaptra Store Logo" />
+    </a>
+
+    <div class="header-linkes">
+      <a href="synaptra_store_live_gaming_hub_preview.html">Home</a>
+      <a href="#trending">Our shop</a>
+      <a href="#footer">contant</a>
+      <a href="#footer">About</a>
+      <button type="button" id="themeToggleBtn" class="theme-toggle-btn" onclick="toggleTheme()">
+        <span id="themeIcon">☀️</span>
+        <span id="themeText">Light Mode</span>
+      </button>
+      <button type="button" class="signin-btn">Sign in</button>
+    </div>
+  </div>
+
+  <!-- LANDING PAGE -->
+  <div class="landing-page">
+    <div class="landing-info">
+      <span class="welcome-badge">Welcome To Synaptra Store</span>
+      <h1>Best Gaming Site ever !</h1>
+      <p>Synaptra Store is online game website</p>
+      <div class="landing-page-search">
+        <input id="searchInput" type="text" placeholder="start typing..." oninput="filterGames()" />
+        <button type="button" onclick="filterGames()">SEARCH</button>
+      </div>
+    </div>
+
+    <div class="landing-visual">
+      <img class="image" src="images/website.jpeg" alt="Synaptra Store Showcase" />
+    </div>
+  </div>
+
+  <!-- TRENDING GAMES -->
+  <div class="Trending-box" id="trending">
+    <span>TRENDING</span>
+
+    <div class="trending-header">
+      <h1>trending Games</h1>
+      <button type="button" class="btn" onclick="resetFilter()">VIEW ALL</button>
+    </div>
+
+    <div class="games-card" id="gamesList">
+      <div class="card card-game-1" data-name="game 1 underground escape">
+        <img src="images/game 1.jpeg" class="g1" alt="Game 1" />
+        <div class="card-info">
+          <div class="card-name">
+            <h1>Game 1</h1>
+          </div>
+          <a href="games/the_underground_escape_enhanced_2d_artwork_1.html" target="_blank" rel="noopener noreferrer">
+            <img src="images/online-shopping.png" width="50" alt="Open Game 1" />
+          </a>
+        </div>
+      </div>
+
+      <div class="card card-game-2" data-name="game 2 rock paper scissors arena">
+        <img src="images/game 2.jpeg" class="g1" alt="Game 2" />
+        <div class="card-info">
+          <div class="card-name">
+            <h1>Game 2</h1>
+          </div>
+          <a href="games/rock_paper_scissors_arena.html" target="_blank" rel="noopener noreferrer">
+            <img src="images/online-shopping.png" width="50" alt="Open Game 2" />
+          </a>
+        </div>
+      </div>
+
+      <div class="card card-game-3" data-name="game 3 find the rabbit in the field">
+        <img src="images/game 3.jpeg" class="g1" alt="Game 3" />
+        <div class="card-info">
+          <div class="card-name">
+            <h1>Game 3</h1>
+          </div>
+          <a href="games/find_the_rabbit_in_the_field.html" target="_blank" rel="noopener noreferrer">
+            <img src="images/online-shopping.png" width="50" alt="Open Game 3" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer" id="footer">
+    <p>Synaptra Store — Game 1, Game 2 &amp; Game 3</p>
+  </footer>
+
+  <script>
+    const rootEl = document.documentElement;
+    const themeIcon = document.getElementById('themeIcon');
+    const themeText = document.getElementById('themeText');
+
+    function setTheme(mode) {
+      rootEl.setAttribute('data-theme', mode);
+      localStorage.setItem('synaptraTheme', mode);
+      if (mode === 'dark') {
+        themeIcon.textContent = '☀️';
+        themeText.textContent = 'Light Mode';
+      } else {
+        themeIcon.textContent = '🌙';
+        themeText.textContent = 'Dark Mode';
+      }
+    }
+
+    function toggleTheme() {
+      const current = rootEl.getAttribute('data-theme') || 'dark';
+      setTheme(current === 'dark' ? 'light' : 'dark');
+    }
+
+    setTheme(localStorage.getItem('synaptraTheme') || 'dark');
+
+    function filterGames() {
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      document.querySelectorAll('#gamesList .card').forEach((card) => {
+        const name = (card.getAttribute('data-name') || '').toLowerCase();
+        card.style.display = !query || name.includes(query) ? '' : 'none';
+      });
+    }
+
+    function resetFilter() {
+      document.getElementById('searchInput').value = '';
+      filterGames();
+    }
+  </script>
+</body>
+
+</html>
